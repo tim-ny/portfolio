@@ -3,8 +3,6 @@ const { data: projects } = await useProjects()
 const { data: subdomains } = await useSubdomains()
 
 const items = computed(() => projects.value ?? [])
-const featured = computed(() => items.value.filter((project) => project.featured))
-const archived = computed(() => items.value.filter((project) => !project.featured))
 const systems = computed(() => subdomains.value ?? [])
 const baseUrl = String(useRuntimeConfig().public.siteUrl || 'https://timny.dev').replace(/\/+$/, '')
 
@@ -36,29 +34,14 @@ usePortfolioSeo({
 <template>
   <main id="main" class="page">
     <PageHeader
-      eyebrow="Work"
-      title="Selected projects"
-      description="A closer look at the systems I've built: campaign platforms under load, a UK services marketplace, a mobile app for teachers, and performance work that made the web feel faster."
-    >
-      <template #actions>
-        <NuxtLink to="/#contact" class="btn btn-primary">
-          Start a project
-          <Icon name="arrow-right" :size="15" />
-        </NuxtLink>
-        <span class="mono page-count">{{ items.length }} projects</span>
-      </template>
-    </PageHeader>
+      title="Projects"
+      description="Campaign platforms under load, a UK services marketplace, a mobile app for teachers, and performance work that made the web feel faster."
+    />
 
-    <section class="section section-tight" aria-label="Featured projects">
-      <div class="section-head">
-        <div>
-          <p class="mono text-accent">Featured</p>
-          <h2>Recent and ongoing</h2>
-        </div>
-      </div>
-      <div class="cards">
+    <section aria-label="Projects">
+      <div class="items">
         <ProjectCard
-          v-for="(project, index) in featured"
+          v-for="(project, index) in items"
           :key="project.path"
           :project="project"
           :index="index"
@@ -66,30 +49,8 @@ usePortfolioSeo({
       </div>
     </section>
 
-    <section v-if="archived.length" class="section" aria-label="Earlier projects">
-      <div class="section-head">
-        <div>
-          <p class="mono text-accent">Archive</p>
-          <h2>Earlier work</h2>
-        </div>
-      </div>
-      <div class="cards">
-        <ProjectCard
-          v-for="(project, index) in archived"
-          :key="project.path"
-          :project="project"
-          :index="featured.length + index"
-        />
-      </div>
-    </section>
-
-    <section v-if="systems.length" class="section" aria-labelledby="systems-title">
-      <div class="section-head">
-        <div>
-          <p class="mono text-accent">On this domain</p>
-          <h2 id="systems-title">Other systems</h2>
-        </div>
-      </div>
+    <section v-if="systems.length" aria-label="Other systems">
+      <h2>On this domain</h2>
       <div class="systems">
         <a
           v-for="system in systems"
@@ -109,9 +70,8 @@ usePortfolioSeo({
       </div>
     </section>
 
-    <section class="section" aria-label="Contact">
+    <section aria-label="Contact">
       <div class="cta-panel">
-        <p class="mono text-accent">Next</p>
         <h2>Have a similar problem?</h2>
         <p>
           I'm available for full stack product work, performance fixes, and systems that need to

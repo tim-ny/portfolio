@@ -34,11 +34,7 @@ usePortfolioSeo({
 
 <template>
   <main id="main" class="page">
-    <PageHeader
-      eyebrow="Page"
-      :title="page?.title ?? 'Page'"
-      :description="page?.description"
-    />
+    <PageHeader :title="page?.title ?? 'Page'" :description="page?.description" />
 
     <article class="prose page-prose">
       <ContentRenderer :value="page" />
