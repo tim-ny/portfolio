@@ -64,9 +64,10 @@ const props = defineProps<{ name: string; size?: number | string }>()
 </template>
 
 <style scoped>
-.icon { width: 1em; height: 1em; display: inline-block; vertical-align: -0.125em; }
-.icon-github { color: var(--head); }
-.icon-linkedin { color: #0A66C2; }
-.icon-instagram { color: #E4405F; }
-.icon-whatsapp { color: #25D366; }
+.icon {
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+  vertical-align: -0.125em;
+}
 </style>

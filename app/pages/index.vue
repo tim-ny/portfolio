@@ -4,6 +4,7 @@ import { ref, reactive } from 'vue'
 usePortfolioEffects()
 
 const { data: site } = await useSiteSettings()
+const { data: socials } = await useSocials()
 const { data: experience } = await useExperience()
 const { data: skills } = await useSkills()
 const { data: projects } = await useProjects()
@@ -12,7 +13,17 @@ const { data: aboutPage } = await useAsyncData('about-page', () =>
   queryCollection('pages').path('/pages/about').first()
 )
 
+const year = new Date().getFullYear()
 const contactEmail = computed(() => site.value?.email ?? '')
+const status = computed(() =>
+  site.value?.employer ? `Building at ${site.value.employer}` : site.value?.role ?? ''
+)
+const featuredProjects = computed(() =>
+  (projects.value ?? []).filter((project) => project.featured)
+)
+const otherProjects = computed(() =>
+  (projects.value ?? []).filter((project) => !project.featured)
+)
 
 const name = ref('')
 const email = ref('')
@@ -69,94 +80,149 @@ useHead(() => ({
 
 <template>
   <div>
-    <AmbientBackground />
-    <MobileNav />
-    <div class="layout">
-      <SiteSidebar />
-      <main id="main">
-
-        <!-- About -->
-        <section id="about" class="reveal">
-          <h2>About</h2>
-          <div v-if="aboutPage" class="prose">
-            <ContentRenderer :value="aboutPage" />
+    <main id="main" class="page">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <p class="status mono">
+            <span class="status-dot" aria-hidden="true" />
+            {{ status }}
+          </p>
+          <h1 id="hero-title">{{ site?.name }}</h1>
+          <p class="headline">{{ site?.headline }}</p>
+          <div class="hero-links">
+            <a class="btn btn-primary" href="#projects">View work</a>
+            <a class="btn" href="/resume.pdf" download="Timothy-Resume.pdf">Résumé</a>
+            <ul class="social" aria-label="Social links">
+              <li v-for="s in socials" :key="s.label">
+                <a :href="s.url" :rel="s.url.startsWith('http') ? 'noopener' : undefined">
+                  <Icon v-if="s.label.toLowerCase().includes('github')" name="github" />
+                  <Icon v-else-if="s.label.toLowerCase().includes('instagram')" name="instagram" />
+                  <Icon v-else-if="s.label.toLowerCase().includes('linkedin')" name="linkedin" />
+                  <Icon v-else-if="s.label.toLowerCase().includes('email') || s.url.startsWith('mailto:')" name="mail" />
+                  <Icon v-else-if="s.label.toLowerCase().includes('whatsapp') || s.url.includes('wa.me')" name="whatsapp" />
+                  <Icon v-else name="link" />
+                  {{ s.label }}
+                </a>
+              </li>
+            </ul>
           </div>
-          <template v-else>
-            <p v-for="(para, i) in site?.about" :key="i">{{ para }}</p>
-          </template>
-        </section>
+          <p class="mono text-muted" style="margin-top: 1.5rem">
+            {{ site?.role }} · {{ site?.location }}
+          </p>
+        </div>
+      </section>
 
-        <!-- Journey -->
-        <section id="journey" class="reveal">
-          <h2>Journey</h2>
-          <div class="story items" id="story"><i></i>
-            <article v-for="e in experience" :key="e.company + e.period" class="item">
-              <div class="when">{{ e.period }}</div>
-              <div>
-                <h3>{{ e.role }} · {{ e.company }}</h3>
-                <ul>
-                  <li v-for="b in e.bullets" :key="b">{{ b }}</li>
-                </ul>
-                <ul class="tags">
-                  <li v-for="t in e.tags" :key="t">{{ t }}</li>
-                </ul>
-              </div>
-            </article>
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section-head">
+          <h2 id="projects-title" class="mono text-accent">01. Featured work</h2>
+        </div>
+        <div class="cards">
+          <component
+            :is="p.url ? 'a' : 'article'"
+            v-for="p in (featuredProjects.length ? featuredProjects : projects).slice(0, 2)"
+            :key="p.title"
+            class="card"
+            :href="p.url || undefined"
+            :target="p.url ? '_blank' : undefined"
+            :rel="p.url ? 'noopener' : undefined"
+          >
+            <div class="mono period">{{ p.period }}</div>
+            <h3>{{ p.title }} <span v-if="p.url" class="arrow">↗</span></h3>
+            <p>{{ p.description }}</p>
+            <ul class="tags">
+              <li v-for="t in p.tags" :key="t">{{ t }}</li>
+            </ul>
+          </component>
+        </div>
+        <div class="project-list">
+          <component
+            :is="p.url ? 'a' : 'div'"
+            v-for="p in otherProjects"
+            :key="p.title"
+            class="project-row"
+            :href="p.url || undefined"
+            :target="p.url ? '_blank' : undefined"
+            :rel="p.url ? 'noopener' : undefined"
+          >
+            <span class="mono">{{ p.title }}</span>
+            <span class="mono muted-year">{{ p.period }}</span>
+            <span v-if="p.url" class="arrow">↗</span>
+          </component>
+        </div>
+      </section>
+
+      <section id="journey" class="section" aria-labelledby="journey-title">
+        <div class="section-head">
+          <h2 id="journey-title" class="mono text-accent">02. Where I've worked</h2>
+        </div>
+        <div class="story" id="story">
+          <article v-for="e in experience" :key="e.company + e.period" class="story-item">
+            <div class="when mono">{{ e.period }}</div>
+            <div>
+              <h3>{{ e.role }} · {{ e.company }}</h3>
+              <ul>
+                <li v-for="b in e.bullets" :key="b">{{ b }}</li>
+              </ul>
+              <ul class="tags">
+                <li v-for="t in e.tags" :key="t">{{ t }}</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="section" aria-labelledby="skills-title">
+        <div class="section-head">
+          <h2 id="skills-title" class="mono text-accent">03. Stack</h2>
+        </div>
+        <dl class="skills-list">
+          <div v-for="g in skills" :key="g.category" class="skill-row">
+            <dt>{{ g.category }}</dt>
+            <dd>{{ g.items.join(' · ') }}</dd>
           </div>
-        </section>
+        </dl>
+      </section>
 
-        <!-- Skills -->
-        <section id="skills" class="reveal">
-          <h2>Skills</h2>
-          <dl class="skills">
-            <div v-for="g in skills" :key="g.category">
-              <dt>{{ g.category }}</dt>
-              <dd>{{ g.items.join(', ') }}</dd>
+      <section id="about" class="section" aria-labelledby="about-title">
+        <div class="section-head">
+          <h2 id="about-title" class="mono text-accent">04. About</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <div v-if="aboutPage" class="prose">
+              <ContentRenderer :value="aboutPage" />
+            </div>
+            <template v-else>
+              <p v-for="(para, i) in site?.about" :key="i">{{ para }}</p>
+            </template>
+            <p style="margin-top: 1.5rem">
+              <NuxtLink to="/about" class="mono text-accent">Read more →</NuxtLink>
+            </p>
+          </div>
+          <dl>
+            <div class="fact">
+              <dt class="mono">Based in</dt>
+              <dd>{{ site?.location }}</dd>
+            </div>
+            <div class="fact">
+              <dt class="mono">Currently</dt>
+              <dd>{{ site?.employer }}</dd>
+            </div>
+            <div class="fact">
+              <dt class="mono">Education</dt>
+              <dd>{{ site?.education }}</dd>
             </div>
           </dl>
-        </section>
+        </div>
+      </section>
 
-        <!-- Projects -->
-        <section id="projects" class="reveal">
-          <h2>Projects</h2>
-          <div class="items">
-            <component
-              :is="p.url ? 'a' : 'article'"
-              v-for="p in projects"
-              :key="p.title"
-              class="item project-card"
-              :href="p.url || undefined"
-              :target="p.url ? '_blank' : undefined"
-              :rel="p.url ? 'noopener' : undefined"
-            >
-              <NuxtImg
-                :src="p.image || '/project-placeholder.svg'"
-                :alt="p.title"
-                class="project-image"
-                loading="lazy"
-                format="webp"
-                quality="75"
-                sizes="(max-width: 600px) 100vw, 50vw"
-              />
-              <div class="project-text">
-                <h3>
-                  {{ p.title }} <span class="arrow">↗</span>
-                </h3>
-                <p>{{ p.description }}</p>
-                <ul class="tags">
-                  <li v-for="t in p.tags" :key="t">{{ t }}</li>
-                </ul>
-              </div>
-            </component>
-          </div>
-          <p class="note">Add a link to each project in its content file when you have one.</p>
-        </section>
-
-        <!-- Contact -->
-        <section id="contact" class="reveal">
-          <h2>Contact</h2>
+      <section id="contact" class="section" aria-labelledby="contact-title">
+        <div class="section-head">
+          <h2 id="contact-title" class="mono text-accent">05. Contact</h2>
+        </div>
+        <div class="contact-panel">
           <p>Have a project, a role or a question? I'd like to hear about it.</p>
-          <p style="margin-top: 1.4rem">
+          <p>
             <a class="mail" :href="`mailto:${contactEmail}`">{{ contactEmail }}</a>
           </p>
           <form class="form" @submit="onSubmit">
@@ -177,10 +243,13 @@ useHead(() => ({
             </label>
             <button type="submit">Send message</button>
           </form>
-        </section>
+        </div>
+      </section>
 
-        <footer>{{ site?.footer ?? '' }} <span id="yr" /></footer>
-      </main>
-    </div>
+      <footer class="page-footer">
+        <span>© <span id="yr">{{ year }}</span> {{ site?.footer ?? '' }}</span>
+        <NuxtLink to="/about">About page →</NuxtLink>
+      </footer>
+    </main>
   </div>
 </template>

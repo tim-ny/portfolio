@@ -44,11 +44,11 @@ onBeforeUnmount(() => {
 
 <template>
   <nav class="mbar" aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#journey">Journey</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+    <NuxtLink to="/#projects">Projects</NuxtLink>
+    <NuxtLink to="/#journey">Journey</NuxtLink>
+    <NuxtLink to="/#skills">Skills</NuxtLink>
+    <NuxtLink to="/#about">About</NuxtLink>
+    <NuxtLink to="/#contact">Contact</NuxtLink>
     <span class="mbar-indicator" />
   </nav>
 </template>
@@ -58,11 +58,13 @@ onBeforeUnmount(() => {
   position: absolute;
   left: 0;
   bottom: 0;
-  height: 3px;
+  height: 2px;
   width: 0;
   background: var(--accent);
   border-radius: 2px;
-  transition: left 0.5s ease-in-out, width 0.5s ease-in-out;
+  transition:
+    left 0.5s ease-in-out,
+    width 0.5s ease-in-out;
   pointer-events: none;
 }
 </style>

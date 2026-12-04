@@ -16,25 +16,26 @@ if (!page.value) {
 }
 
 useHead(() => ({
-  title: page.value?.title ?? 'Page',
+  title: page.value?.title ? `${page.value.title} · Timothy Nyambane` : 'Timothy Nyambane',
   meta: [{ name: 'description', content: page.value?.description ?? '' }],
 }))
 </script>
 
 <template>
   <div>
-    <AmbientBackground />
-    <MobileNav />
-    <div class="layout">
-      <SiteSidebar />
-      <main id="main">
-        <section>
-          <div class="prose">
-            <ContentRenderer :value="page" />
-          </div>
-        </section>
-        <footer><NuxtLink to="/">← Home</NuxtLink></footer>
-      </main>
-    </div>
+    <main id="main" class="page">
+      <section class="section page-section">
+        <div class="page-head">
+          <p class="mono text-accent">Profile</p>
+          <h1>{{ page?.title ?? 'Page' }}</h1>
+        </div>
+        <div class="prose">
+          <ContentRenderer :value="page" />
+        </div>
+      </section>
+      <footer class="page-footer">
+        <NuxtLink to="/">← Back home</NuxtLink>
+      </footer>
+    </main>
   </div>
 </template>
