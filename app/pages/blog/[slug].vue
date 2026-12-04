@@ -7,12 +7,18 @@ const path = computed(() => `/blog/${slug.value}`)
 
 const { data: post } = await useAsyncData(`post-${slug.value}`, async () => {
   const item = await queryCollection('blog').path(path.value).first()
-  return item as unknown as (BlogPost & { body: unknown }) | null
+  return item as unknown as BlogPost | null
 })
 
 if (!post.value) {
   throw createError({ statusCode: 404, statusMessage: 'Post not found', fatal: true })
 }
+
+const { resolved } = useTheme()
+const avatarSrc = computed(() =>
+  resolved.value === 'light' ? '/icons/icon-192-light.png' : '/icons/icon-192-dark.png'
+)
+const tocLinks = computed(() => post.value?.body?.toc?.links ?? [])
 
 const { data: posts } = await useBlogPosts()
 const ordered = computed(() => posts.value ?? [])
@@ -67,7 +73,7 @@ usePortfolioSeo({
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
-        { '@type': 'ListItem', position: 2, name: 'Writing', item: `${baseUrl}/blog` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${baseUrl}/blog` },
         { '@type': 'ListItem', position: 3, name: item.title, item: pageUrl },
       ],
     },
@@ -80,7 +86,7 @@ usePortfolioSeo({
     <nav class="breadcrumbs mono" aria-label="Breadcrumb">
       <NuxtLink to="/">Home</NuxtLink>
       <span aria-hidden="true">/</span>
-      <NuxtLink to="/blog">Writing</NuxtLink>
+      <NuxtLink to="/blog">Blog</NuxtLink>
       <span aria-hidden="true">/</span>
       <span aria-current="page">{{ item.title }}</span>
     </nav>
@@ -89,6 +95,8 @@ usePortfolioSeo({
       <header class="article-header">
         <div class="article-meta mono">
           <time :datetime="item.date">{{ formatPostDate(item.date) }}</time>
+          <span aria-hidden="true">·</span>
+          <span>{{ readingTime(item.description, item.body) }} min read</span>
           <span aria-hidden="true">·</span>
           <span>Timothy Nyambane</span>
         </div>
@@ -99,6 +107,15 @@ usePortfolioSeo({
         </ul>
       </header>
 
+      <nav v-if="tocLinks.length" class="article-toc" aria-label="Table of contents">
+        <p class="mono text-accent">In this post</p>
+        <ol>
+          <li v-for="link in tocLinks" :key="link.id">
+            <a :href="`#${link.id}`">{{ link.text }}</a>
+          </li>
+        </ol>
+      </nav>
+
       <div class="article-body prose">
         <ContentRenderer :value="item" />
       </div>
@@ -106,7 +123,7 @@ usePortfolioSeo({
       <footer class="article-footer">
         <div class="article-author">
           <img
-            src="/icons/icon-192-dark.png"
+            :src="avatarSrc"
             alt=""
             width="40"
             height="40"
@@ -120,7 +137,7 @@ usePortfolioSeo({
         </div>
         <NuxtLink to="/blog" class="mono article-back">
           <Icon name="arrow-left" :size="14" />
-          All writing
+          All posts
         </NuxtLink>
       </footer>
     </article>

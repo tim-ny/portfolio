@@ -28,16 +28,6 @@ const number = computed(() => String((props.index ?? 0) + 1).padStart(2, '0'))
         <Icon name="arrow-right" :size="14" />
       </NuxtLink>
       <a
-        v-if="project.appUrl"
-        :href="project.appUrl"
-        class="project-link"
-        target="_blank"
-        rel="noopener"
-      >
-        Launch app
-        <Icon name="arrow-up-right" :size="14" />
-      </a>
-      <a
         v-if="project.repoUrl"
         :href="project.repoUrl"
         class="project-link"
@@ -45,6 +35,16 @@ const number = computed(() => String((props.index ?? 0) + 1).padStart(2, '0'))
         rel="noopener"
       >
         Code
+        <Icon name="arrow-up-right" :size="14" />
+      </a>
+      <a
+        v-if="project.appUrl"
+        :href="project.appUrl"
+        class="btn btn-small btn-primary"
+        target="_blank"
+        rel="noopener"
+      >
+        Launch app
         <Icon name="arrow-up-right" :size="14" />
       </a>
     </div>

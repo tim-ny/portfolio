@@ -20,39 +20,66 @@ const themeScript = `
 `
 
 useHead({
-  title: 'Timothy Nyambane · Full Stack Developer',
+  title: 'Timothy Nyambane · Software Developer, Photographer & Designer',
   meta: [
     {
       name: 'description',
       content:
-        'Timothy Nyambane is a full stack developer in Nairobi building campaign platforms, web apps and mobile apps with Vue, Nuxt, Laravel, Nest and Flutter.',
+        'Timothy Nyambane is a software developer, photographer, and graphic designer in Nairobi building fast, reliable web and mobile systems.',
     },
     { name: 'author', content: 'Timothy Nyambane' },
     { name: 'application-name', content: 'Timothy Nyambane' },
     { name: 'robots', content: 'index, follow, max-image-preview:large' },
-    { name: 'theme-color', content: '#09090b', media: '(prefers-color-scheme: dark)' },
-    { name: 'theme-color', content: '#fafafa', media: '(prefers-color-scheme: light)' },
+    { name: 'theme-color', content: '#082052', media: '(prefers-color-scheme: dark)' },
+    { name: 'theme-color', content: '#F8F0E5', media: '(prefers-color-scheme: light)' },
   ],
   link: [
-    { rel: 'icon', href: '/favicons/favicon-dark.ico', sizes: 'any' },
+    {
+      rel: 'icon',
+      href: '/favicons/favicon-dark.ico',
+      sizes: 'any',
+      media: '(prefers-color-scheme: dark)',
+    },
+    {
+      rel: 'icon',
+      href: '/favicons/favicon-light.ico',
+      sizes: 'any',
+      media: '(prefers-color-scheme: light)',
+    },
     {
       rel: 'icon',
       type: 'image/png',
       sizes: '32x32',
       href: '/favicons/favicon-32-dark.png',
+      media: '(prefers-color-scheme: dark)',
+    },
+    {
+      rel: 'icon',
+      type: 'image/png',
+      sizes: '32x32',
+      href: '/favicons/favicon-32-light.png',
+      media: '(prefers-color-scheme: light)',
     },
     {
       rel: 'icon',
       type: 'image/png',
       sizes: '16x16',
       href: '/favicons/favicon-16-dark.png',
+      media: '(prefers-color-scheme: dark)',
+    },
+    {
+      rel: 'icon',
+      type: 'image/png',
+      sizes: '16x16',
+      href: '/favicons/favicon-16-light.png',
+      media: '(prefers-color-scheme: light)',
     },
     { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
     { rel: 'manifest', href: '/site.webmanifest' },
     {
       rel: 'alternate',
       type: 'application/rss+xml',
-      title: 'Timothy Nyambane — Writing',
+      title: 'Timothy Nyambane — Blog',
       href: `${siteUrl}/rss.xml`,
     },
   ],

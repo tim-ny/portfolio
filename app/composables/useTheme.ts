@@ -23,8 +23,18 @@ function applyTheme() {
   document
     .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"][data-dynamic]')
     .forEach((meta) => {
-      meta.content = theme === 'dark' ? '#09090b' : '#fafafa'
+      meta.content = theme === 'dark' ? '#082052' : '#F8F0E5'
     })
+  document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]').forEach((link) => {
+    const sizes = link.getAttribute('sizes')
+    if (sizes === '32x32') {
+      link.href = `/favicons/favicon-32-${theme}.png`
+    } else if (sizes === '16x16') {
+      link.href = `/favicons/favicon-16-${theme}.png`
+    } else if (sizes === 'any') {
+      link.href = `/favicons/favicon-${theme}.ico`
+    }
+  })
 }
 
 function onSystemChange() {

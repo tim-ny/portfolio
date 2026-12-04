@@ -2,10 +2,15 @@
 const { data: site } = await useSiteSettings()
 const { data: socials } = await useSocials()
 const { data: subdomains } = await useSubdomains()
+const { resolved } = useTheme()
 
 const year = new Date().getFullYear()
 const email = computed(() => site.value?.email ?? '')
 const systems = computed(() => subdomains.value ?? [])
+const isAvailable = computed(() => site.value?.freelanceAvailable ?? true)
+const logoSrc = computed(() =>
+  resolved.value === 'light' ? '/icons/icon-192-light.png' : '/icons/icon-192-dark.png'
+)
 
 const iconFor = (label: string, url: string) => {
   const value = `${label} ${url}`.toLowerCase()
@@ -13,6 +18,7 @@ const iconFor = (label: string, url: string) => {
   if (value.includes('instagram')) return 'instagram'
   if (value.includes('linkedin')) return 'linkedin'
   if (value.includes('whatsapp') || value.includes('wa.me')) return 'whatsapp'
+  if (value.includes('x.com') || value.includes('twitter') || value.trim() === 'x') return 'x-social'
   if (value.includes('mailto') || value.includes('email')) return 'mail'
   return 'link'
 }
@@ -25,7 +31,7 @@ const iconFor = (label: string, url: string) => {
         <NuxtLink to="/" class="brand brand-footer">
           <img
             class="brand-mark"
-            :src="site?.logo ?? '/icons/icon-192-dark.png'"
+            :src="logoSrc"
             alt=""
             width="32"
             height="32"
@@ -34,19 +40,22 @@ const iconFor = (label: string, url: string) => {
           <span class="brand-name">{{ site?.name ?? 'Timothy Nyambane' }}</span>
         </NuxtLink>
         <p class="footer-note">
-          {{ site?.role }} in {{ site?.location }}. Building fast, reliable products for the web
-          and mobile.
+          {{ site?.role }} in {{ site?.location }}. Crafting reliable software and visual work.
         </p>
         <p class="footer-status mono">
-          <span class="status-dot" aria-hidden="true" />
-          {{ site?.employer ? `Building at ${site.employer}` : 'Open to interesting work' }}
+          <span class="status-dot" :class="{ occupied: !isAvailable }" aria-hidden="true" />
+          {{
+            isAvailable
+              ? 'Open to work & collaborations'
+              : 'Focused on client work · back soon'
+          }}
         </p>
       </div>
 
       <nav class="footer-col" aria-label="Footer">
         <p class="mono footer-heading">Explore</p>
         <NuxtLink to="/projects">Projects</NuxtLink>
-        <NuxtLink to="/blog">Writing</NuxtLink>
+        <NuxtLink to="/blog">Blog</NuxtLink>
         <NuxtLink to="/about">About</NuxtLink>
         <NuxtLink to="/#contact">Contact</NuxtLink>
         <a href="/rss.xml">
@@ -85,9 +94,9 @@ const iconFor = (label: string, url: string) => {
     <div class="footer-bottom">
       <p class="mono">© {{ year }} {{ site?.name ?? 'Timothy Nyambane' }} · {{ site?.location }}</p>
       <p class="mono">
-        <NuxtLink to="/projects">Selected work</NuxtLink>
+        <NuxtLink to="/projects">Projects</NuxtLink>
         <span aria-hidden="true">/</span>
-        <NuxtLink to="/blog">Field notes</NuxtLink>
+        <NuxtLink to="/blog">Blog</NuxtLink>
       </p>
     </div>
   </footer>

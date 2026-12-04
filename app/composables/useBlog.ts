@@ -7,6 +7,17 @@ export interface BlogPost {
   tags: string[]
   featured?: boolean
   draft?: boolean
+  body?: {
+    value?: unknown[]
+    toc?: {
+      links?: Array<{
+        id: string
+        text: string
+        depth: number
+        children?: Array<{ id: string; text: string; depth: number }>
+      }>
+    }
+  }
 }
 
 export function useBlogPosts() {
@@ -27,8 +38,20 @@ export function formatPostDate(date: string) {
   }).format(new Date(date))
 }
 
+function extractText(node: unknown): string {
+  if (typeof node === 'string') return node
+  if (Array.isArray(node)) return node.map(extractText).join(' ')
+  if (node && typeof node === 'object') {
+    const obj = node as Record<string, unknown>
+    if (Array.isArray(obj.value)) return extractText(obj.value)
+    if (Array.isArray(obj.children)) return extractText(obj.children)
+  }
+  return ''
+}
+
 export function readingTime(description: string, body?: unknown) {
-  const source = typeof body === 'string' ? body : description
+  const extracted = body ? extractText(body).trim() : ''
+  const source = extracted.length > description.length ? extracted : description
   const words = source.trim().split(/\s+/).filter(Boolean).length
-  return Math.max(1, Math.round(words / 220))
+  return Math.max(1, Math.round(words / 200))
 }

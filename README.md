@@ -9,11 +9,29 @@ All wording, links and structured data live in `content/`. Edit the Markdown/YAM
 | File / folder | What it controls |
 | --- | --- |
 | `content/site.yml` | Name, role, location, email, headline, about paragraphs, footer |
-| `content/socials/*.yml` | Social links in the sidebar |
+| `content/socials/*.yml` | Social links |
 | `content/skills/*.yml` | Skill groups |
 | `content/experience/*.yml` | Career timeline entries |
-| `content/projects/*.yml` | Project cards (set `url` to link a project) |
+| `content/projects/*.md` | Project case studies (Markdown + frontmatter) |
+| `content/blog/*.md` | Blog posts (Markdown + frontmatter) |
 | `content/pages/*.md` | Standalone pages (rendered at `/<slug>`) |
+
+## Writing a blog post
+
+Create a Markdown file in `content/blog/my-post-slug.md`:
+
+```markdown
+---
+title: Your Post Title
+description: One-sentence summary for cards, RSS, and SEO.
+date: 2026-12-04
+tags: [Nuxt, Performance]
+featured: false
+draft: false
+---
+
+Write your post in standard Markdown. Headings (`##`) automatically generate a Table of Contents.
+```
 
 ## Theme
 

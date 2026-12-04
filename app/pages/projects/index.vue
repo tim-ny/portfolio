@@ -36,8 +36,8 @@ usePortfolioSeo({
 <template>
   <main id="main" class="page">
     <PageHeader
-      eyebrow="Work"
-      title="Selected projects"
+      eyebrow="Projects"
+      title="Projects"
       description="A closer look at the systems I've built: campaign platforms under load, a UK services marketplace, a mobile app for teachers, and performance work that made the web feel faster."
     >
       <template #actions>
@@ -53,7 +53,7 @@ usePortfolioSeo({
       <div class="section-head">
         <div>
           <p class="mono text-accent">Featured</p>
-          <h2>Recent and ongoing</h2>
+          <h2>Featured projects</h2>
         </div>
       </div>
       <div class="cards">
@@ -66,11 +66,11 @@ usePortfolioSeo({
       </div>
     </section>
 
-    <section v-if="archived.length" class="section" aria-label="Earlier projects">
+    <section v-if="archived.length" class="section" aria-label="More projects">
       <div class="section-head">
         <div>
           <p class="mono text-accent">Archive</p>
-          <h2>Earlier work</h2>
+          <h2>More projects</h2>
         </div>
       </div>
       <div class="cards">
@@ -122,7 +122,7 @@ usePortfolioSeo({
             Get in touch
             <Icon name="arrow-right" :size="15" />
           </NuxtLink>
-          <NuxtLink to="/blog" class="btn">Read the writing</NuxtLink>
+          <NuxtLink to="/blog" class="btn">Read the blog</NuxtLink>
         </div>
       </div>
     </section>

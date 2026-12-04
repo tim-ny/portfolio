@@ -51,7 +51,7 @@ export function usePortfolioSeo(options: SeoOptions) {
       {
         rel: 'alternate',
         type: 'application/rss+xml',
-        title: 'Timothy Nyambane — Writing',
+        title: 'Timothy Nyambane — Blog',
         href: `${base}/rss.xml`,
       },
     ],

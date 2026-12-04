@@ -49,9 +49,9 @@ ${tags.join('\n')}
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Timothy Nyambane — Writing</title>
+    <title>Timothy Nyambane — Blog</title>
     <link>${escapeXml(base)}/blog</link>
-    <description>Field notes on building fast, reliable web products.</description>
+    <description>Articles on building fast, reliable web products.</description>
     <language>en</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(base)}/rss.xml" rel="self" type="application/rss+xml" />

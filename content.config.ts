@@ -99,6 +99,7 @@ export default defineContentConfig({
         about: z.array(z.string()).default([]),
         education: z.string().optional(),
         employer: z.string().optional(),
+        freelanceAvailable: z.boolean().default(true),
         footer: z.string().optional(),
         logo: z.string().optional().default('/icons/icon-192-dark.png'),
       }),

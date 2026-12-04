@@ -1,6 +1,11 @@
 <script setup lang="ts">
 const { data: site } = await useSiteSettings()
 const { data: socials } = await useSocials()
+const { data: experience } = await useExperience()
+const { resolved } = useTheme()
+const avatarSrc = computed(() =>
+  resolved.value === 'light' ? '/icons/icon-192-light.png' : '/icons/icon-192-dark.png'
+)
 const { data: page } = await useAsyncData('about-page-content', async () => {
   const pages = await queryCollection('pages').all()
   return (
@@ -18,6 +23,7 @@ const socialIcon = (label: string, url: string) => {
   if (value.includes('instagram')) return 'instagram'
   if (value.includes('linkedin')) return 'linkedin'
   if (value.includes('whatsapp') || value.includes('wa.me')) return 'whatsapp'
+  if (value.includes('x.com') || value.includes('twitter') || value.trim() === 'x') return 'x-social'
   if (value.includes('mailto') || value.includes('email')) return 'mail'
   return 'link'
 }
@@ -66,7 +72,7 @@ usePortfolioSeo({
     >
       <template #actions>
         <a class="btn btn-primary" href="/resume.pdf" download="Timothy-Resume.pdf">
-          Download résumé
+          Download resume
           <Icon name="download" :size="15" />
         </a>
         <NuxtLink to="/#contact" class="btn">Get in touch</NuxtLink>
@@ -84,7 +90,7 @@ usePortfolioSeo({
       <aside class="about-aside" aria-label="Profile details">
         <div class="about-card">
           <img
-            :src="site?.logo ?? '/icons/icon-192-dark.png'"
+            :src="avatarSrc"
             alt=""
             width="56"
             height="56"
@@ -112,10 +118,6 @@ usePortfolioSeo({
 
         <dl class="fact-list about-facts">
           <div class="fact">
-            <dt class="mono">Currently</dt>
-            <dd>{{ site?.employer }}</dd>
-          </div>
-          <div class="fact">
             <dt class="mono">Based in</dt>
             <dd>{{ site?.location }}</dd>
           </div>
@@ -125,7 +127,7 @@ usePortfolioSeo({
           </div>
           <div class="fact">
             <dt class="mono">Focus</dt>
-            <dd>Web platforms, APIs, mobile apps, performance</dd>
+            <dd>Web platforms, APIs, mobile apps, photography &amp; graphic design</dd>
           </div>
         </dl>
 
@@ -140,17 +142,41 @@ usePortfolioSeo({
       </aside>
     </div>
 
+    <section id="experience" class="section" aria-labelledby="experience-title">
+      <div class="section-head">
+        <div>
+          <p class="mono text-accent">Experience</p>
+          <h2 id="experience-title">Work experience</h2>
+        </div>
+      </div>
+      <div class="story">
+        <article v-for="item in experience" :key="item.company + item.period" class="story-item">
+          <div class="when mono">{{ item.period }}</div>
+          <div>
+            <h3>{{ item.role }} · {{ item.company }}</h3>
+            <p v-if="item.location" class="mono story-location">{{ item.location }}</p>
+            <ul>
+              <li v-for="bullet in item.bullets" :key="bullet">{{ bullet }}</li>
+            </ul>
+            <ul class="tags" aria-label="Tech stack">
+              <li v-for="tag in item.tags" :key="tag">{{ tag }}</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="section" aria-label="Explore">
       <div class="cta-panel">
         <p class="mono text-accent">Keep exploring</p>
         <h2>The work behind the profile</h2>
-        <p>Case studies and field notes go deeper into how the systems are built.</p>
+        <p>Projects and blog posts go deeper into how the systems are built.</p>
         <div class="cta-actions">
           <NuxtLink to="/projects" class="btn btn-primary">
             View projects
             <Icon name="arrow-right" :size="15" />
           </NuxtLink>
-          <NuxtLink to="/blog" class="btn">Read the writing</NuxtLink>
+          <NuxtLink to="/blog" class="btn">Read the blog</NuxtLink>
         </div>
       </div>
     </section>
