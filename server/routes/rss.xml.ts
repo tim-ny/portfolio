@@ -51,7 +51,7 @@ ${tags.join('\n')}
   <channel>
     <title>Timothy Nyambane — Writing</title>
     <link>${escapeXml(base)}/blog</link>
-    <description>Writing on building fast, reliable web products.</description>
+    <description>Field notes on building fast, reliable web products.</description>
     <language>en</language>
     <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${escapeXml(base)}/rss.xml" rel="self" type="application/rss+xml" />

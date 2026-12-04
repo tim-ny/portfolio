@@ -7,6 +7,8 @@ I started in 2018 on a university IT help desk in Baraton, fixing networks and d
 
 Today I'm a full stack developer at **Interactive Media Services** in Nairobi, running country-wide promotion platforms and a bulk SMS system. Before that I led a Nuxt and Laravel product for a UK team and built a Flutter app for teachers.
 
+I hold a BSc in Software Engineering from UEA Baraton.
+
 ## What I do
 
 I work across the product, from the database to the interface. Most of my work sits in a few related places:
@@ -21,12 +23,4 @@ I like systems that stay understandable after launch. That usually means clear d
 
 I've led a build for a UK team, worked directly with clients on campaign reporting, and mentored teammates through delivery. I'm comfortable moving between architecture, database work, and the last few pixels of an interface.
 
-## Education & qualifications
-
-**BSc in Software Engineering** — University of Eastern Africa, Baraton (2018 – 2022)
-
-My degree covered software engineering, databases, networking, and systems analysis. I put that into practice early through the university IT help desk, then moved into data work and web development.
-
-Alongside formal study, I've built production systems in campaign platforms and bulk SMS, led a Nuxt and Laravel marketplace build for a UK team, and shipped a Flutter app to the Google Play Store.
-
-[See the projects](/projects) or [read the writing](/blog).
+[See the work](/projects) or [read the writing](/blog).

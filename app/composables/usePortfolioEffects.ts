@@ -14,6 +14,11 @@ export function usePortfolioEffects() {
       window.addEventListener('pointermove', onPointerMove, { passive: true })
     }
 
+    const header = document.querySelector<HTMLElement>('.topbar')
+    const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
     const storyItems = document.querySelectorAll<HTMLElement>('.story-item')
     const storyObserver = new IntersectionObserver(
       (entries) => {
@@ -51,6 +56,7 @@ export function usePortfolioEffects() {
 
     cleanup = () => {
       window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('scroll', onScroll)
       removeParallax?.()
       storyObserver.disconnect()
     }

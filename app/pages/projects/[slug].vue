@@ -123,7 +123,7 @@ usePortfolioSeo({
 
     <div class="case-visual" aria-hidden="true">
       <div class="case-visual-top mono">
-        <span>{{ item.client || 'Project' }}</span>
+        <span>{{ item.client || 'Selected work' }}</span>
         <span>{{ caseNumber }}</span>
       </div>
       <p class="case-visual-title">{{ item.title }}</p>

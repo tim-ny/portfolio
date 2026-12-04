@@ -30,50 +30,22 @@ useHead({
     { name: 'author', content: 'Timothy Nyambane' },
     { name: 'application-name', content: 'Timothy Nyambane' },
     { name: 'robots', content: 'index, follow, max-image-preview:large' },
-    { name: 'theme-color', content: '#082052', media: '(prefers-color-scheme: dark)' },
-    { name: 'theme-color', content: '#f8f0e5', media: '(prefers-color-scheme: light)' },
+    { name: 'theme-color', content: '#09090b', media: '(prefers-color-scheme: dark)' },
+    { name: 'theme-color', content: '#fafafa', media: '(prefers-color-scheme: light)' },
   ],
   link: [
-    { rel: 'icon', href: '/favicons/favicon.ico', sizes: 'any' },
-    {
-      rel: 'icon',
-      href: '/favicons/favicon-dark.ico',
-      sizes: 'any',
-      media: '(prefers-color-scheme: dark)',
-    },
-    {
-      rel: 'icon',
-      href: '/favicons/favicon-light.ico',
-      sizes: 'any',
-      media: '(prefers-color-scheme: light)',
-    },
+    { rel: 'icon', href: '/favicons/favicon-dark.ico', sizes: 'any' },
     {
       rel: 'icon',
       type: 'image/png',
       sizes: '32x32',
       href: '/favicons/favicon-32-dark.png',
-      media: '(prefers-color-scheme: dark)',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '32x32',
-      href: '/favicons/favicon-32-light.png',
-      media: '(prefers-color-scheme: light)',
     },
     {
       rel: 'icon',
       type: 'image/png',
       sizes: '16x16',
       href: '/favicons/favicon-16-dark.png',
-      media: '(prefers-color-scheme: dark)',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '16x16',
-      href: '/favicons/favicon-16-light.png',
-      media: '(prefers-color-scheme: light)',
     },
     { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
     { rel: 'manifest', href: '/site.webmanifest' },
@@ -92,13 +64,8 @@ useHead({
   <div class="app-shell">
     <a class="skip-link" href="#main">Skip to content</a>
     <AmbientBackground />
-    <MobileBar />
-    <div class="layout">
-      <SiteSidebar />
-      <div class="main-col">
-        <NuxtPage />
-        <SiteFooter />
-      </div>
-    </div>
+    <SiteHeader />
+    <NuxtPage />
+    <SiteFooter />
   </div>
 </template>
