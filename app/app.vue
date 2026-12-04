@@ -1,13 +1,25 @@
 <script setup lang="ts">
 const config = useRuntimeConfig()
-const route = useRoute()
 const siteUrl = (config.public.siteUrl as string).replace(/\/$/, '')
-const canonical = computed(() => {
-  const path = route.path.replace(/\/+$/, '')
-  return siteUrl + (path || '/')
-})
 
-useHead(() => ({
+usePortfolioEffects()
+
+const themeScript = `
+(function () {
+  try {
+    var stored = localStorage.getItem('theme');
+    var mode = stored === 'light' || stored === 'dark' || stored === 'system' ? stored : 'system';
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var theme = mode === 'system' ? (dark ? 'dark' : 'light') : mode;
+    var root = document.documentElement;
+    root.dataset.theme = theme;
+    root.dataset.themeMode = mode;
+    root.style.colorScheme = theme;
+  } catch (error) {}
+})();
+`
+
+useHead({
   title: 'Timothy Nyambane · Full Stack Developer',
   meta: [
     {
@@ -15,53 +27,45 @@ useHead(() => ({
       content:
         'Timothy Nyambane is a full stack developer in Nairobi building campaign platforms, web apps and mobile apps with Vue, Nuxt, Laravel, Nest and Flutter.',
     },
-    { property: 'og:type', content: 'website' },
-    { property: 'og:site_name', content: 'Timothy Nyambane' },
-    {
-      property: 'og:title',
-      content: 'Timothy Nyambane · Full Stack Developer',
-    },
-    {
-      property: 'og:description',
-      content:
-        'Full stack developer building campaign platforms, web apps, and mobile apps that stay fast under load.',
-    },
-    { property: 'og:url', content: canonical.value },
-    { property: 'og:image', content: siteUrl + '/og/cartoon.avif' },
-    { property: 'og:image:width', content: '1200' },
-    { property: 'og:image:height', content: '630' },
-    { property: 'og:image:alt', content: 'Timothy Nyambane logo' },
-    { name: 'twitter:card', content: 'summary_large_image' },
-    {
-      name: 'twitter:title',
-      content: 'Timothy Nyambane · Full Stack Developer',
-    },
-    {
-      name: 'twitter:description',
-      content:
-        'Full stack developer building campaign platforms, web apps, and mobile apps that stay fast under load.',
-    },
-    { name: 'twitter:image', content: siteUrl + '/og/cartoon.avif' },
-    { name: 'theme-color', content: '#09090b' },
+    { name: 'author', content: 'Timothy Nyambane' },
+    { name: 'application-name', content: 'Timothy Nyambane' },
+    { name: 'robots', content: 'index, follow, max-image-preview:large' },
+    { name: 'theme-color', content: '#09090b', media: '(prefers-color-scheme: dark)' },
+    { name: 'theme-color', content: '#fafafa', media: '(prefers-color-scheme: light)' },
   ],
   link: [
-    { rel: 'canonical', href: canonical.value },
     { rel: 'icon', href: '/favicons/favicon-dark.ico', sizes: 'any' },
-    { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicons/favicon-32-dark.png' },
-    { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicons/favicon-16-dark.png' },
+    {
+      rel: 'icon',
+      type: 'image/png',
+      sizes: '32x32',
+      href: '/favicons/favicon-32-dark.png',
+    },
+    {
+      rel: 'icon',
+      type: 'image/png',
+      sizes: '16x16',
+      href: '/favicons/favicon-16-dark.png',
+    },
     { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
     { rel: 'manifest', href: '/site.webmanifest' },
-    { rel: 'icon', href: '/favicons/favicon.ico', sizes: 'any' },
+    {
+      rel: 'alternate',
+      type: 'application/rss+xml',
+      title: 'Timothy Nyambane — Writing',
+      href: `${siteUrl}/rss.xml`,
+    },
   ],
-}))
+  script: [{ innerHTML: themeScript }],
+})
 </script>
 
 <template>
-  <div>
+  <div class="app-shell">
     <a class="skip-link" href="#main">Skip to content</a>
     <AmbientBackground />
     <SiteHeader />
-    <MobileNav />
     <NuxtPage />
+    <SiteFooter />
   </div>
 </template>

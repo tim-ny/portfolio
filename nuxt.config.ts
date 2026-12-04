@@ -26,16 +26,16 @@ export default defineNuxtConfig({
   nitro: {
     prerender: {
       crawlLinks: true,
-      routes: ['/', '/about'],
+      failOnError: true,
+      routes: ['/', '/about', '/projects', '/blog', '/rss.xml', '/sitemap.xml'],
     },
   },
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en', class: 'dark' },
+      htmlAttrs: { lang: 'en' },
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'robots', content: 'index, follow' },
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

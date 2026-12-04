@@ -1,73 +1,74 @@
 export function usePortfolioEffects() {
-  onMounted(() => {
+  const route = useRoute()
+  let cleanup: (() => void) | undefined
+
+  const setup = () => {
+    cleanup?.()
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-    // cursor glow
-    const onPointerMove = (e: PointerEvent) => {
-      document.documentElement.style.setProperty('--mx', `${e.clientX}px`)
-      document.documentElement.style.setProperty('--my', `${e.clientY}px`)
+    const onPointerMove = (event: PointerEvent) => {
+      document.documentElement.style.setProperty('--mx', `${event.clientX}px`)
+      document.documentElement.style.setProperty('--my', `${event.clientY}px`)
     }
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
-
-    // year
-    const yr = document.getElementById('yr')
-    if (yr) yr.textContent = String(new Date().getFullYear())
-
-    // career dots light up
-    const items = document.querySelectorAll<HTMLElement>('.story-item')
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((x) => {
-          x.target.classList.toggle('in', x.isIntersecting || x.boundingClientRect.top < 0)
-        })
-      },
-      { rootMargin: '0px 0px -45% 0px' }
-    )
-    items.forEach((i) => io.observe(i))
-
-    // active nav
-    const sections = document.querySelectorAll<HTMLElement>('main section[id]')
-    const navLinks = document.querySelectorAll<HTMLAnchorElement>('.topnav a, .mbar a')
-    const nio = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((x) => {
-          if (x.isIntersecting) {
-            navLinks.forEach((a) => a.classList.toggle('on', a.hash === `#${x.target.id}`))
-          }
-        })
-      },
-      { rootMargin: '-40% 0px -55% 0px' }
-    )
-    sections.forEach((s) => nio.observe(s))
-
-    // subtle parallax
     if (!reduce) {
-      const parallaxEls = document.querySelectorAll<HTMLElement>('[data-speed]')
-      let tick = false
+      window.addEventListener('pointermove', onPointerMove, { passive: true })
+    }
+
+    const header = document.querySelector<HTMLElement>('.topbar')
+    const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    const storyItems = document.querySelectorAll<HTMLElement>('.story-item')
+    const storyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle(
+            'in',
+            entry.isIntersecting || entry.boundingClientRect.top < 0
+          )
+        })
+      },
+      { rootMargin: '0px 0px -35% 0px' }
+    )
+    storyItems.forEach((item) => storyObserver.observe(item))
+
+    let removeParallax: (() => void) | undefined
+    if (!reduce) {
+      const parallaxElements = document.querySelectorAll<HTMLElement>('[data-speed]')
+      let ticking = false
       const frame = () => {
-        tick = false
-        parallaxEls.forEach((el) => {
-          el.style.transform = `translate3d(0, ${-window.scrollY * Number(el.dataset.speed)}px, 0)`
+        ticking = false
+        parallaxElements.forEach((element) => {
+          element.style.transform = `translate3d(0, ${-window.scrollY * Number(element.dataset.speed)}px, 0)`
         })
       }
-      const onScroll = () => {
-        if (!tick) {
-          tick = true
+      const onParallaxScroll = () => {
+        if (!ticking) {
+          ticking = true
           requestAnimationFrame(frame)
         }
       }
-      window.addEventListener('scroll', onScroll, { passive: true })
+      window.addEventListener('scroll', onParallaxScroll, { passive: true })
       frame()
-
-      onBeforeUnmount(() => {
-        window.removeEventListener('scroll', onScroll)
-      })
+      removeParallax = () => window.removeEventListener('scroll', onParallaxScroll)
     }
 
-    onBeforeUnmount(() => {
+    cleanup = () => {
       window.removeEventListener('pointermove', onPointerMove)
-      io.disconnect()
-      nio.disconnect()
-    })
+      window.removeEventListener('scroll', onScroll)
+      removeParallax?.()
+      storyObserver.disconnect()
+    }
+  }
+
+  onMounted(() => {
+    setup()
+    watch(
+      () => route.fullPath,
+      () => nextTick(setup)
+    )
   })
+
+  onBeforeUnmount(() => cleanup?.())
 }
