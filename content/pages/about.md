@@ -1,11 +1,9 @@
 ---
 title: About
-description: Timothy Nyambane is a full stack developer in Nairobi building fast, reliable campaign platforms, web apps, and mobile apps with Nuxt, Laravel, and Flutter.
+description: Software developer and visual designer crafting scalable web platforms, APIs, and mobile apps. Since 2018, I’ve blended reliable engineering with photography and graphic design to build products that look sharp and feel effortless.
 ---
 
-I started in 2018 on a university IT help desk in Baraton, fixing networks and designing event posters. Along the way I picked up data work, then web development, and I haven't stopped building since.
-
-Today I'm a full stack developer at **Interactive Media Services** in Nairobi, running country-wide promotion platforms and a bulk SMS system. Before that I led a Nuxt and Laravel product for a UK team and built a Flutter app for teachers.
+Software developer and visual designer crafting scalable web platforms, APIs, and mobile apps. Since 2018, I’ve blended reliable engineering with photography and graphic design to build products that look sharp and feel effortless.
 
 I hold a BSc in Software Engineering from UEA Baraton.
 
