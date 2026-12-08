@@ -911,14 +911,15 @@ section {
 .status {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  padding: 0.4rem 0.85rem;
+  gap: 0.4rem;
+  padding: 0.25rem 0.55rem;
   border: 1px solid var(--edge);
   border-radius: 999px;
   background: var(--panel);
   color: var(--text);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
 }
 
 .status-dot {
