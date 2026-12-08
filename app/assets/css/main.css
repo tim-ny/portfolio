@@ -890,6 +890,7 @@ section {
    -------------------------------------------------------------------------- */
 
 .hero {
+  position: relative;
   display: flex;
   min-height: calc(100svh - var(--header-h));
   align-items: center;
@@ -986,6 +987,54 @@ section {
   color: var(--text);
   font-size: 0.74rem;
   letter-spacing: 0.08em;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 1.35rem;
+  left: 50%;
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transform: translateX(-50%);
+  transition: color 0.2s ease;
+}
+
+.scroll-hint:hover {
+  color: var(--accent-2);
+}
+
+.scroll-hint-mouse {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.scroll-hint.is-animating .scroll-hint-mouse {
+  animation: scroll-mouse-bop 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-mouse-bop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  45% {
+    transform: translateY(4px);
+  }
+
+  65% {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint-mouse {
+    animation: none;
+  }
 }
 
 /* --------------------------------------------------------------------------

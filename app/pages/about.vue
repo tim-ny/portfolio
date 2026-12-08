@@ -106,6 +106,7 @@ usePortfolioSeo({
             <li v-for="social in socials" :key="social.label">
               <a
                 :href="social.url"
+                :aria-label="social.label"
                 :rel="social.url.startsWith('http') ? 'noopener' : undefined"
                 :target="social.url.startsWith('http') ? '_blank' : undefined"
               >

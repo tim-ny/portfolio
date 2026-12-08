@@ -13,11 +13,13 @@ const allTags = computed(() => {
 const filtered = computed(() =>
   selectedTag.value
     ? items.value.filter((post) => post.tags?.includes(selectedTag.value!))
-    : items.value
+    : items.value,
 )
 const lead = computed(() => filtered.value[0] ?? null)
 const rest = computed(() => filtered.value.slice(1))
-const baseUrl = String(useRuntimeConfig().public.siteUrl || 'https://timny.dev').replace(/\/+$/, '')
+const baseUrl = String(
+  useRuntimeConfig().public.siteUrl || 'https://timny.dev',
+).replace(/\/+$/, '')
 
 usePortfolioSeo({
   title: 'Blog · Timothy Nyambane',
@@ -54,11 +56,18 @@ usePortfolioSeo({
           RSS feed
           <Icon name="rss" :size="15" />
         </a>
-        <span class="mono page-count">{{ items.length }} {{ items.length === 1 ? 'post' : 'posts' }}</span>
+        <span class="mono page-count"
+          >{{ items.length }} {{ items.length === 1 ? 'post' : 'posts' }}</span
+        >
       </template>
     </PageHeader>
 
-    <div v-if="allTags.length" class="tag-filter" role="group" aria-label="Filter posts by topic">
+    <div
+      v-if="allTags.length"
+      class="tag-filter"
+      role="group"
+      aria-label="Filter posts by topic"
+    >
       <button
         type="button"
         class="tag-filter-btn mono"
@@ -112,7 +121,9 @@ usePortfolioSeo({
       </div>
       <div class="post-list">
         <article v-for="post in rest" :key="post.path" class="post-row">
-          <time class="mono post-date" :datetime="post.date">{{ formatPostDate(post.date) }}</time>
+          <time class="mono post-date" :datetime="post.date">{{
+            formatPostDate(post.date)
+          }}</time>
           <div class="post-row-body">
             <h3>
               <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
@@ -123,11 +134,17 @@ usePortfolioSeo({
             </ul>
           </div>
           <div class="post-actions-col">
-            <NuxtLink :to="post.path" class="mono post-row-link" aria-label="Read post">
+            <NuxtLink
+              :to="post.path"
+              class="mono post-row-link"
+              aria-label="Read post"
+            >
               Read
               <Icon name="arrow-right" :size="13" />
             </NuxtLink>
-            <span class="mono post-reading">{{ readingTime(post.description, post.body) }} min read</span>
+            <span class="mono post-reading"
+              >{{ readingTime(post.description, post.body) }} min read</span
+            >
           </div>
         </article>
       </div>
@@ -137,7 +154,10 @@ usePortfolioSeo({
       <div class="cta-panel">
         <p class="mono text-accent">Soon</p>
         <h2>Blog posts are on the way</h2>
-        <p>I'm putting together articles from recent work. Check back shortly, or get in touch.</p>
+        <p>
+          I'm putting together articles from recent work. Check back shortly, or
+          get in touch.
+        </p>
         <NuxtLink to="/#contact" class="btn btn-primary">Get in touch</NuxtLink>
       </div>
     </section>
@@ -146,7 +166,10 @@ usePortfolioSeo({
       <div class="cta-panel">
         <p class="mono text-accent">Elsewhere</p>
         <h2>Prefer the projects?</h2>
-        <p>Case studies go deeper into the systems, the trade-offs, and what changed.</p>
+        <p>
+          Case studies go deeper into the systems, the trade-offs, and what
+          changed.
+        </p>
         <div class="cta-actions">
           <NuxtLink to="/projects" class="btn btn-primary">
             View projects
