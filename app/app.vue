@@ -30,8 +30,8 @@ useHead({
     { name: 'author', content: 'Timothy Nyambane' },
     { name: 'application-name', content: 'Timothy Nyambane' },
     { name: 'robots', content: 'index, follow, max-image-preview:large' },
-    { name: 'theme-color', content: '#082052', media: '(prefers-color-scheme: dark)' },
-    { name: 'theme-color', content: '#F8F0E5', media: '(prefers-color-scheme: light)' },
+    { name: 'theme-color', content: '#2D7DD2', media: '(prefers-color-scheme: dark)' },
+    { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' },
   ],
   link: [
     {
@@ -74,7 +74,7 @@ useHead({
       href: '/favicons/favicon-16-light.png',
       media: '(prefers-color-scheme: light)',
     },
-    { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
+    { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon-v2.png' },
     { rel: 'manifest', href: '/site.webmanifest' },
     {
       rel: 'alternate',

@@ -2,10 +2,7 @@
 const { data: site } = await useSiteSettings()
 const { data: socials } = await useSocials()
 const { data: experience } = await useExperience()
-const { resolved } = useTheme()
-const avatarSrc = computed(() =>
-  resolved.value === 'light' ? '/icons/icon-192-light.png' : '/icons/icon-192-dark.png'
-)
+const avatarSrc = computed(() => '/icons/icon-192-brand-v2.png')
 const { data: page } = await useAsyncData('about-page-content', async () => {
   const pages = await queryCollection('pages').all()
   return (
