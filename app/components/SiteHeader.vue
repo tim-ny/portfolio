@@ -5,10 +5,12 @@ const route = useRoute()
 const open = ref(false)
 const activeSection = ref<'home' | 'contact'>('home')
 let observer: IntersectionObserver | null = null
-const { resolved } = useTheme()
-const logoSrc = computed(() =>
-  resolved.value === 'light' ? '/icons/icon-192-light.png' : '/icons/icon-192-dark.png'
-)
+const logoSrc = computed(() => '/icons/icon-192-brand-v2.png')
+const scrolled = ref(false)
+
+function updateScrolled() {
+  scrolled.value = window.scrollY > 4
+}
 
 const links = [
   { label: 'Home', to: '/' },
@@ -64,16 +66,19 @@ function onKeydown(event: KeyboardEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
+  window.addEventListener('scroll', updateScrolled, { passive: true })
+  updateScrolled()
   nextTick(observeContact)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('scroll', updateScrolled)
   observer?.disconnect()
 })
 </script>
 
 <template>
-  <header class="topbar">
+  <header class="topbar" :class="{ scrolled }">
     <div class="topbar-inner">
       <NuxtLink to="/" class="mobile-brand" aria-label="Timothy Nyambane — home">
         <img
@@ -99,7 +104,7 @@ onBeforeUnmount(() => {
 
       <div class="topbar-actions">
         <ThemeToggle />
-        <a class="btn btn-small header-resume" href="/resume.pdf" download="Timothy-Resume.pdf">
+        <a class="btn btn-small btn-primary header-resume" href="/resume.pdf" download="Timothy-Resume.pdf">
           Resume
           <Icon name="download" :size="14" />
         </a>

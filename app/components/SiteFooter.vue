@@ -2,15 +2,12 @@
 const { data: site } = await useSiteSettings()
 const { data: socials } = await useSocials()
 const { data: subdomains } = await useSubdomains()
-const { resolved } = useTheme()
 
 const year = new Date().getFullYear()
 const email = computed(() => site.value?.email ?? '')
 const systems = computed(() => subdomains.value ?? [])
 const isAvailable = computed(() => site.value?.freelanceAvailable ?? true)
-const logoSrc = computed(() =>
-  resolved.value === 'light' ? '/icons/icon-192-light.png' : '/icons/icon-192-dark.png'
-)
+const logoSrc = computed(() => '/icons/icon-192-brand-v2.png')
 
 const iconFor = (label: string, url: string) => {
   const value = `${label} ${url}`.toLowerCase()
