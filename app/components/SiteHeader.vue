@@ -4,12 +4,23 @@ import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 const route = useRoute()
 const open = ref(false)
 const activeSection = ref<'home' | 'contact'>('home')
-let observer: IntersectionObserver | null = null
 const logoSrc = computed(() => '/icons/icon-192-brand-v2.png')
 const scrolled = ref(false)
 
-function updateScrolled() {
+function updateScrollState() {
   scrolled.value = window.scrollY > 4
+  if (route.path !== '/') {
+    activeSection.value = 'home'
+    return
+  }
+  const contactEl = document.getElementById('contact')
+  if (!contactEl) {
+    activeSection.value = 'home'
+    return
+  }
+  const rect = contactEl.getBoundingClientRect()
+  const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48
+  activeSection.value = rect.top <= window.innerHeight * 0.45 || nearBottom ? 'contact' : 'home'
 }
 
 const links = [
@@ -30,33 +41,11 @@ function isActive(to: string) {
   return route.path === to || route.path.startsWith(`${to}/`)
 }
 
-function observeContact() {
-  observer?.disconnect()
-  observer = null
-  if (route.path !== '/') {
-    activeSection.value = 'home'
-    return
-  }
-  activeSection.value = route.hash === '#contact' ? 'contact' : 'home'
-  const contactEl = document.getElementById('contact')
-  if (!contactEl) return
-  observer = new IntersectionObserver(
-    (entries) => {
-      const entry = entries[0]
-      if (entry) {
-        activeSection.value = entry.isIntersecting ? 'contact' : 'home'
-      }
-    },
-    { threshold: 0.25 }
-  )
-  observer.observe(contactEl)
-}
-
 watch(
   () => route.fullPath,
   () => {
     open.value = false
-    nextTick(observeContact)
+    nextTick(updateScrollState)
   }
 )
 
@@ -66,14 +55,12 @@ function onKeydown(event: KeyboardEvent) {
 
 onMounted(() => {
   window.addEventListener('keydown', onKeydown)
-  window.addEventListener('scroll', updateScrolled, { passive: true })
-  updateScrolled()
-  nextTick(observeContact)
+  window.addEventListener('scroll', updateScrollState, { passive: true })
+  updateScrollState()
 })
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKeydown)
-  window.removeEventListener('scroll', updateScrolled)
-  observer?.disconnect()
+  window.removeEventListener('scroll', updateScrollState)
 })
 </script>
 
@@ -133,5 +120,6 @@ onBeforeUnmount(() => {
         </a>
       </nav>
     </Transition>
+    <span class="topbar-progress" aria-hidden="true" />
   </header>
 </template>

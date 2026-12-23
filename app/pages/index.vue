@@ -42,6 +42,20 @@ const email = ref('')
 const message = ref('')
 const errors = reactive({ name: '', email: '', message: '' })
 const sentHint = ref('')
+const copiedEmail = ref(false)
+
+async function copyEmail() {
+  if (!contactEmail.value || typeof navigator === 'undefined') return
+  try {
+    await navigator.clipboard.writeText(contactEmail.value)
+    copiedEmail.value = true
+    setTimeout(() => {
+      copiedEmail.value = false
+    }, 2200)
+  } catch {
+    window.location.href = `mailto:${contactEmail.value}`
+  }
+}
 
 function validateField(field: 'name' | 'email' | 'message') {
   if (field === 'name') {
@@ -202,10 +216,12 @@ usePortfolioSeo({
     </section>
 
     <section id="projects" class="section" aria-labelledby="projects-title">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
-          <p class="mono text-accent">01 — Projects</p>
           <h2 id="projects-title">Featured projects</h2>
+          <p class="section-sub">
+            Production systems built for traffic, clarity, and speed.
+          </p>
         </div>
         <NuxtLink to="/projects" class="section-link mono">
           All projects
@@ -222,7 +238,7 @@ usePortfolioSeo({
         />
       </div>
 
-      <div v-if="otherProjects.length" class="project-list">
+      <div v-if="otherProjects.length" class="project-list" data-reveal>
         <div
           v-for="project in otherProjects"
           :key="project.path"
@@ -256,10 +272,12 @@ usePortfolioSeo({
       class="section"
       aria-labelledby="blog-title"
     >
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
-          <p class="mono text-accent">02 — Blog</p>
           <h2 id="blog-title">Latest posts</h2>
+          <p class="section-sub">
+            Notes on high-volume APIs, caching, and frontend performance.
+          </p>
         </div>
         <NuxtLink to="/blog" class="section-link mono">
           All posts
@@ -267,61 +285,101 @@ usePortfolioSeo({
         </NuxtLink>
       </div>
 
-      <div class="post-list">
-        <article v-for="post in recentPosts" :key="post.path" class="post-row">
-          <time class="mono post-date" :datetime="post.date">{{
-            formatPostDate(post.date)
-          }}</time>
-          <div class="post-row-body">
+      <div class="blog-showcase" data-reveal>
+        <NuxtLink
+          v-if="recentPosts[0]"
+          :to="recentPosts[0].path"
+          class="home-lead-post"
+        >
+          <div class="home-lead-top mono">
+            <time :datetime="recentPosts[0].date">{{
+              formatPostDate(recentPosts[0].date)
+            }}</time>
+            <span>
+              {{ readingTime(recentPosts[0].description, recentPosts[0].body) }}
+              min read
+            </span>
+          </div>
+          <h3>{{ recentPosts[0].title }}</h3>
+          <p>{{ recentPosts[0].description }}</p>
+          <div class="home-lead-foot">
+            <ul v-if="recentPosts[0].tags?.length" class="tags" aria-label="Topics">
+              <li v-for="tag in recentPosts[0].tags.slice(0, 3)" :key="tag">
+                {{ tag }}
+              </li>
+            </ul>
+            <span class="mono project-link">
+              Read article
+              <Icon name="arrow-right" :size="14" />
+            </span>
+          </div>
+        </NuxtLink>
+
+        <div v-if="recentPosts.length > 1" class="blog-stack">
+          <article
+            v-for="post in recentPosts.slice(1)"
+            :key="post.path"
+            class="blog-compact-card"
+          >
+            <div class="blog-compact-meta mono">
+              <time :datetime="post.date">{{ formatPostDate(post.date) }}</time>
+              <span>{{ readingTime(post.description, post.body) }} min read</span>
+            </div>
             <h3>
               <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
             </h3>
             <p>{{ post.description }}</p>
-          </div>
-          <div class="post-actions-col">
-            <NuxtLink
-              :to="post.path"
-              class="mono post-row-link"
-              aria-label="Read post"
-            >
+            <NuxtLink :to="post.path" class="mono post-row-link">
               Read
               <Icon name="arrow-right" :size="13" />
             </NuxtLink>
-            <span class="mono post-reading"
-              >{{ readingTime(post.description, post.body) }} min read</span
-            >
-          </div>
-        </article>
+          </article>
+        </div>
       </div>
     </section>
 
     <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
-          <p class="mono text-accent">03 — Skills</p>
           <h2 id="skills-title">Tech stack &amp; tools</h2>
+          <p class="section-sub">
+            The languages, frameworks, and tools I reach for every day.
+          </p>
         </div>
       </div>
-      <dl class="skills-list">
-        <div v-for="group in skills" :key="group.category" class="skill-row">
-          <dt>{{ group.category }}</dt>
-          <dd>{{ group.items.join(' · ') }}</dd>
+      <div class="skills-grid" data-reveal>
+        <div
+          v-for="group in skills"
+          :key="group.category"
+          class="skill-card"
+        >
+          <div class="skill-card-head">
+            <h3 class="mono">{{ group.category }}</h3>
+            <span class="mono skill-count">{{ group.items.length }}</span>
+          </div>
+          <ul class="skill-chips">
+            <li v-for="item in group.items" :key="item" class="skill-chip">
+              {{ item }}
+            </li>
+          </ul>
         </div>
-      </dl>
+      </div>
     </section>
 
     <section id="about" class="section" aria-labelledby="about-title">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
-          <p class="mono text-accent">04 — About</p>
           <h2 id="about-title">About me</h2>
+          <p class="section-sub">
+            Engineering reliability paired with photography and visual craft.
+          </p>
         </div>
         <NuxtLink to="/about" class="section-link mono">
           Full profile &amp; experience
           <Icon name="arrow-right" :size="14" />
         </NuxtLink>
       </div>
-      <div class="about-grid">
+      <div class="about-grid" data-reveal>
         <div class="about-copy">
           <template v-if="aboutParagraphs.length">
             <p v-for="(paragraph, index) in aboutParagraphs" :key="index">
@@ -331,17 +389,23 @@ usePortfolioSeo({
           <div v-else-if="aboutPage" class="prose">
             <ContentRenderer :value="aboutPage" />
           </div>
+          <div class="about-inline-actions">
+            <NuxtLink to="/about" class="btn">
+              Timeline &amp; background
+              <Icon name="arrow-right" :size="14" />
+            </NuxtLink>
+          </div>
         </div>
-        <dl class="fact-list">
-          <div class="fact">
+        <dl class="fact-cards">
+          <div class="fact-card">
             <dt class="mono">Based in</dt>
             <dd>{{ site?.location }}</dd>
           </div>
-          <div class="fact">
+          <div class="fact-card">
             <dt class="mono">Disciplines</dt>
             <dd>Software, Photography &amp; Graphic Design</dd>
           </div>
-          <div class="fact">
+          <div class="fact-card">
             <dt class="mono">Education</dt>
             <dd>{{ site?.education }}</dd>
           </div>
@@ -350,21 +414,34 @@ usePortfolioSeo({
     </section>
 
     <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="section-head">
+      <div class="section-head" data-reveal>
         <div>
-          <p class="mono text-accent">05 — Contact</p>
           <h2 id="contact-title">Get in touch</h2>
+          <p class="section-sub">
+            Available for product engineering, performance audits, and visual work.
+          </p>
         </div>
       </div>
-      <div class="contact-grid">
+      <div class="contact-grid" data-reveal>
         <div class="contact-copy">
           <p>
             Have a project, a role or a question? I'd like to hear about it.
             Email works best, and I usually reply within a couple of days.
           </p>
-          <a class="mail" :href="`mailto:${contactEmail}`">{{
-            contactEmail
-          }}</a>
+          <div class="mail-row">
+            <a class="mail" :href="`mailto:${contactEmail}`">{{
+              contactEmail
+            }}</a>
+            <button
+              type="button"
+              class="btn btn-small copy-mail-btn"
+              :aria-label="copiedEmail ? 'Email copied' : 'Copy email address'"
+              @click="copyEmail"
+            >
+              <Icon :name="copiedEmail ? 'check' : 'copy'" :size="13" />
+              {{ copiedEmail ? 'Copied' : 'Copy' }}
+            </button>
+          </div>
           <ul class="social contact-social" aria-label="Social links">
             <li v-for="social in socials" :key="social.label">
               <a

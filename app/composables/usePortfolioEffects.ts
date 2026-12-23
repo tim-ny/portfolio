@@ -15,9 +15,43 @@ export function usePortfolioEffects() {
     }
 
     const header = document.querySelector<HTMLElement>('.topbar')
-    const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
+    const rootStyle = document.documentElement.style
+
+    const updateScrollMetrics = () => {
+      const y = window.scrollY
+      header?.classList.toggle('scrolled', y > 8)
+
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+      const progress = Math.min(1, Math.max(0, y / maxScroll))
+      rootStyle.setProperty('--scroll-progress', progress.toFixed(4))
+
+      const fadeWindow = Math.max(360, window.innerHeight * 0.78)
+      const heroFade = Math.max(0.12, 1 - Math.min(1, y / fadeWindow) * 0.88)
+      rootStyle.setProperty('--hero-fade', heroFade.toFixed(3))
+    }
+
+    updateScrollMetrics()
+    window.addEventListener('scroll', updateScrollMetrics, { passive: true })
+    window.addEventListener('resize', updateScrollMetrics, { passive: true })
+
+    const revealItems = document.querySelectorAll<HTMLElement>('[data-reveal]')
+    let revealObserver: IntersectionObserver | undefined
+    if (reduce || typeof IntersectionObserver === 'undefined') {
+      revealItems.forEach((el) => el.classList.add('is-revealed'))
+    } else {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight + 60) {
+              entry.target.classList.add('is-revealed')
+              revealObserver?.unobserve(entry.target)
+            }
+          })
+        },
+        { rootMargin: '0px 0px 80px 0px', threshold: 0.01 }
+      )
+      revealItems.forEach((el) => revealObserver?.observe(el))
+    }
 
     const storyItems = document.querySelectorAll<HTMLElement>('.story-item')
     const storyObserver = new IntersectionObserver(
@@ -56,9 +90,11 @@ export function usePortfolioEffects() {
 
     cleanup = () => {
       window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scroll', updateScrollMetrics)
+      window.removeEventListener('resize', updateScrollMetrics)
       removeParallax?.()
       storyObserver.disconnect()
+      revealObserver?.disconnect()
     }
   }
 

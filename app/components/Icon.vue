@@ -57,6 +57,10 @@ const props = defineProps<{ name: string; size?: number | string }>()
     <template v-else-if="name === 'check'">
       <path d="m5 12 5 5L20 7" />
     </template>
+    <template v-else-if="name === 'copy'">
+      <rect x="9" y="9" width="13" height="13" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </template>
     <template v-else-if="name === 'pin'">
       <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
       <circle cx="12" cy="10" r="2.5" />

@@ -3,6 +3,7 @@ import { onBeforeUnmount, ref } from 'vue'
 
 const reveal = ref(0)
 const dragging = ref(false)
+const hasInteracted = ref(false)
 const circleRef = ref<HTMLElement | null>(null)
 
 function updateRevealFromPointer(clientY: number) {
@@ -15,6 +16,7 @@ function updateRevealFromPointer(clientY: number) {
 
 function onPointerDown(event: PointerEvent) {
   dragging.value = true
+  hasInteracted.value = true
   updateRevealFromPointer(event.clientY)
   window.addEventListener('pointermove', onPointerMove)
   window.addEventListener('pointerup', onPointerUp)
@@ -51,7 +53,7 @@ onBeforeUnmount(() => {
     <i
       ref="circleRef"
       class="a1"
-      :class="{ dragging, revealing: reveal > 0.01 && reveal < 0.99 }"
+      :class="{ dragging, revealing: reveal > 0.01 && reveal < 0.99, interacted: hasInteracted }"
       :style="{ '--reveal': reveal }"
       data-speed="0.07"
       @pointerdown.prevent="onPointerDown"
@@ -60,6 +62,7 @@ onBeforeUnmount(() => {
       <span class="a1-veil" />
       <img src="/og/cartoon.avif" alt="" class="a1-reveal" draggable="false" />
       <span class="a1-seam" />
+      <span class="a1-hint mono">Drag to reveal</span>
     </i>
     <i class="a2" data-speed="-0.05" />
     <i class="a3" data-speed="0.04" />
