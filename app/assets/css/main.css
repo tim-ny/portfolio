@@ -2888,128 +2888,13 @@ section {
   }
 
   .cta-panel,
-  .blog-showcase {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 1.1rem;
-  align-items: stretch;
-}
-
-.home-lead-post {
-  display: flex;
-  flex-direction: column;
-  padding: 1.75rem;
-  border: 1px solid var(--edge);
-  border-radius: 14px;
-  background: var(--panel);
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.home-lead-post:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--edge));
-  box-shadow: 0 12px 28px rgba(3, 12, 34, 0.2);
-}
-
-:root[data-theme='light'] .home-lead-post:hover {
-  box-shadow: 0 10px 24px rgba(8, 32, 82, 0.08);
-}
-
-.home-lead-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--mint);
-  font-size: 0.72rem;
-}
-
-.home-lead-post h3 {
-  margin-top: 1.1rem;
-  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.25;
-}
-
-.home-lead-post p {
-  margin-top: 0.75rem;
-  font-size: 0.94rem;
-  line-height: 1.65;
-}
-
-.home-lead-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: auto;
-  padding-top: 1.4rem;
-}
-
-.home-lead-foot .tags {
-  margin-top: 0;
-}
-
-.blog-stack {
-  display: grid;
-  gap: 1rem;
-}
-
-.blog-compact-card {
-  display: flex;
-  flex-direction: column;
-  padding: 1.35rem 1.5rem;
-  border: 1px solid var(--edge);
-  border-radius: 14px;
-  background: var(--panel);
-  transition:
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.blog-compact-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--edge));
-}
-
-.blog-compact-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  color: var(--mint);
-  font-size: 0.7rem;
-}
-
-.blog-compact-card h3 {
-  margin-top: 0.65rem;
-  font-size: 1.08rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-
-.blog-compact-card h3 a:hover {
-  color: var(--accent-2);
-}
-
-.blog-compact-card p {
-  margin-top: 0.45rem;
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-
-.blog-compact-card .post-row-link {
-  margin-top: auto;
-  padding-top: 0.85rem;
-}
-
-.lead-post {
+  .lead-post {
     padding: 1.5rem;
+  }
+
+  .home-lead-post,
+  .blog-compact-card {
+    padding: 1.35rem;
   }
 
   .footer-inner {
