@@ -20,12 +20,12 @@ const themeScript = `
 `
 
 useHead({
-  title: 'Timothy Nyambane · Software Developer, Photographer & Designer',
+  title: 'Timothy Nyambane · Software Developer',
   meta: [
     {
       name: 'description',
       content:
-        'Timothy Nyambane is a software developer, photographer, and graphic designer in Nairobi building fast, reliable web and mobile systems.',
+        'Software developer in Nairobi building fast, reliable web and mobile products, plus photography and design.',
     },
     { name: 'author', content: 'Timothy Nyambane' },
     { name: 'application-name', content: 'Timothy Nyambane' },

@@ -125,14 +125,16 @@ const baseUrl = String(
 
 usePortfolioSeo({
   title: site.value
-    ? `${site.value.name} · ${site.value.role}`
-    : 'Timothy Nyambane · Full Stack Developer',
+    ? `${site.value.name} · Software Developer`
+    : 'Timothy Nyambane · Software Developer',
   ogTitle: site.value
     ? `${site.value.name} · Software Developer`
     : 'Timothy Nyambane · Software Developer',
   description:
     site.value?.intro ??
-    'Full stack developer in Nairobi building fast, reliable products for the web and mobile.',
+    'Software developer in Nairobi building fast, reliable web and mobile products.',
+  ogDescription:
+    'Software developer in Nairobi building fast, reliable web and mobile products.',
   path: '/',
   jsonLd: [
     {
@@ -140,7 +142,7 @@ usePortfolioSeo({
       '@type': 'Person',
       name: site.value?.name ?? 'Timothy Nyambane',
       url: baseUrl,
-      image: `${baseUrl}/og/cartoon.png`,
+      image: `${baseUrl}/og/cartoon-og.png`,
       jobTitle: site.value?.role ?? 'Full Stack Developer',
       email: site.value?.email ? `mailto:${site.value.email}` : undefined,
       address: {
