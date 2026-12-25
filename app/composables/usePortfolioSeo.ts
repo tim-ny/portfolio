@@ -9,6 +9,7 @@ interface SeoOptions {
   tags?: string[]
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   noindex?: boolean
+  ogTitle?: string
 }
 
 export function usePortfolioSeo(options: SeoOptions) {
@@ -22,22 +23,24 @@ export function usePortfolioSeo(options: SeoOptions) {
       : base + (options.image.startsWith('/') ? options.image : `/${options.image}`)
     : `${base}/og/cartoon.avif`
 
+  const socialTitle = options.ogTitle ?? options.title
+
   useSeoMeta({
     title: options.title,
     description: options.description,
     robots: options.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
     ogType: options.type ?? 'website',
-    ogTitle: options.title,
+    ogTitle: socialTitle,
     ogDescription: options.description,
     ogUrl: url,
     ogImage: image,
     ogImageWidth: 1200,
     ogImageHeight: 630,
-    ogImageAlt: options.title.includes('Timothy Nyambane')
-      ? options.title
-      : `${options.title} — Timothy Nyambane`,
+    ogImageAlt: socialTitle.includes('Timothy Nyambane')
+      ? socialTitle
+      : `${socialTitle} — Timothy Nyambane`,
     twitterCard: 'summary_large_image',
-    twitterTitle: options.title,
+    twitterTitle: socialTitle,
     twitterDescription: options.description,
     twitterImage: image,
     articlePublishedTime: options.publishedTime,

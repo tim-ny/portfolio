@@ -127,6 +127,9 @@ usePortfolioSeo({
   title: site.value
     ? `${site.value.name} · ${site.value.role}`
     : 'Timothy Nyambane · Full Stack Developer',
+  ogTitle: site.value
+    ? `${site.value.name} · Software Developer`
+    : 'Timothy Nyambane · Software Developer',
   description:
     site.value?.intro ??
     'Full stack developer in Nairobi building fast, reliable products for the web and mobile.',
