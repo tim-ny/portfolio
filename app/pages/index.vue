@@ -140,7 +140,7 @@ usePortfolioSeo({
       '@type': 'Person',
       name: site.value?.name ?? 'Timothy Nyambane',
       url: baseUrl,
-      image: `${baseUrl}/og/cartoon.avif`,
+      image: `${baseUrl}/og/cartoon.png`,
       jobTitle: site.value?.role ?? 'Full Stack Developer',
       email: site.value?.email ? `mailto:${site.value.email}` : undefined,
       address: {
