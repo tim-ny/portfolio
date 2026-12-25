@@ -20,7 +20,7 @@ export function usePortfolioSeo(options: SeoOptions) {
     ? options.image.startsWith('http')
       ? options.image
       : base + (options.image.startsWith('/') ? options.image : `/${options.image}`)
-    : `${base}/og/og-dark.png`
+    : `${base}/og/cartoon.avif`
 
   useSeoMeta({
     title: options.title,
