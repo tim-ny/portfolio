@@ -41,7 +41,7 @@ usePortfolioSeo({
       jobTitle: site.value?.role ?? 'Full Stack Developer',
       description: site.value?.intro,
       url: baseUrl,
-      image: `${baseUrl}/og/cartoon.png`,
+      image: `${baseUrl}/og/cartoon-og.png`,
       email: site.value?.email ? `mailto:${site.value.email}` : undefined,
       address: {
         '@type': 'PostalAddress',

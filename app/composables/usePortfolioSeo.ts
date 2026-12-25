@@ -10,6 +10,7 @@ interface SeoOptions {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
   noindex?: boolean
   ogTitle?: string
+  ogDescription?: string
 }
 
 export function usePortfolioSeo(options: SeoOptions) {
@@ -21,9 +22,10 @@ export function usePortfolioSeo(options: SeoOptions) {
     ? options.image.startsWith('http')
       ? options.image
       : base + (options.image.startsWith('/') ? options.image : `/${options.image}`)
-    : `${base}/og/cartoon.png`
+    : `${base}/og/cartoon-og.png`
 
   const socialTitle = options.ogTitle ?? options.title
+  const socialDescription = options.ogDescription ?? options.description
 
   useSeoMeta({
     title: options.title,
@@ -31,7 +33,7 @@ export function usePortfolioSeo(options: SeoOptions) {
     robots: options.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
     ogType: options.type ?? 'website',
     ogTitle: socialTitle,
-    ogDescription: options.description,
+    ogDescription: socialDescription,
     ogUrl: url,
     ogImage: image,
     ogImageWidth: 1200,
@@ -41,7 +43,7 @@ export function usePortfolioSeo(options: SeoOptions) {
       : `${socialTitle} — Timothy Nyambane`,
     twitterCard: 'summary_large_image',
     twitterTitle: socialTitle,
-    twitterDescription: options.description,
+    twitterDescription: socialDescription,
     twitterImage: image,
     articlePublishedTime: options.publishedTime,
     articleModifiedTime: options.modifiedTime,
