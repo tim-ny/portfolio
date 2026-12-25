@@ -21,7 +21,7 @@ export function usePortfolioSeo(options: SeoOptions) {
     ? options.image.startsWith('http')
       ? options.image
       : base + (options.image.startsWith('/') ? options.image : `/${options.image}`)
-    : `${base}/og/cartoon.avif`
+    : `${base}/og/cartoon.png`
 
   const socialTitle = options.ogTitle ?? options.title
 

@@ -51,7 +51,7 @@ usePortfolioSeo({
       name: item.title,
       description,
       url: pageUrl,
-      image: image ? `${baseUrl}${image}` : `${baseUrl}/og/cartoon.avif`,
+      image: image ? `${baseUrl}${image}` : `${baseUrl}/og/cartoon.png`,
       dateCreated: item.date,
       keywords: item.tags.join(', '),
       author: {
